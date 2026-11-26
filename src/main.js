@@ -469,19 +469,24 @@ function initForm() {
       name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), company: form.elements.company.value.trim(),
       needs: $$('input[name="need"]:checked', form).map((i) => i.value).join(', '), message: form.elements.message.value.trim(),
     };
+    data.website = form.elements.website?.value || ''; // honeypot: people never see this field
+    let useMailApp = !company.formEndpoint;
     if (company.formEndpoint) {
       submit.disabled = true; label.textContent = 'Sending...';
       try {
         const res = await fetch(company.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        if (!res.ok) throw new Error(String(res.status));
-        success(`Thanks, ${data.name.split(' ')[0]}.`, 'Your message is with us. Expect a reply within one working day.');
+        // 503/404: the email service is not set up on this deployment yet, so hand over to the visitor's email app.
+        if (res.status === 503 || res.status === 404) useMailApp = true;
+        else if (!res.ok) throw new Error(String(res.status));
+        else return success(`Thanks, ${data.name.split(' ')[0]}.`, 'Your message is with us, and a confirmation is on its way to your inbox. Expect a reply within one working day.');
       } catch {
         submit.disabled = false; label.textContent = 'Send message';
         status.classList.add('is-error');
         status.innerHTML = `The message did not go through. Try again, or email us at <a class="link-under" href="mailto:${company.email}">${company.email}</a>.`;
+        return;
       }
-      return;
     }
+    if (!useMailApp) return;
     const subject = `Project enquiry from ${data.name}${data.company ? ` (${data.company})` : ''}`;
     const body = [`Name: ${data.name}`, `Email: ${data.email}`, data.company && `Business: ${data.company}`, data.needs && `Looking for: ${data.needs}`, '', data.message]
       .filter((l) => l !== false && l !== '').join('\n');

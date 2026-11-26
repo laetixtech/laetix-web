@@ -232,6 +232,17 @@ em { font-style: normal; }
   .svc-list { order: 2; }
 }
 
+/* Short laptop screens: the pinned list must fit in one screen with the open item's tags visible. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .services-pin { padding-block: calc(var(--nav-h) + 8px) 24px; }
+  .services-side .display-md { font-size: min(clamp(2.4rem, 4.6vw, 4.4rem), 8.5vh); margin-bottom: 2vh; }
+  .svc-name { font-size: min(clamp(1.6rem, 2.9vw, 2.9rem), 5vh); }
+  .svc-btn { padding: 1vh 0; }
+  .svc-detail p { font-size: 15px; }
+  .svc-detail .tags { padding: 8px 0 12px 10px; }
+  .services-visual { max-width: calc(72vh * 4 / 3); justify-self: end; width: 100%; }
+}
+
 /* ---------- Process (horizontal pan) ---------- */
 .process { position: relative; background: var(--navy-deep); }
 .process-pin { position: relative; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
@@ -475,3 +486,6 @@ em { font-style: normal; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .js .loader { display: none; }
 }
+
+/* Contact form honeypot: off-screen for people, still filled in by spam bots. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

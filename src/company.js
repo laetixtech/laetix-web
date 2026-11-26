@@ -38,7 +38,7 @@ export const company = {
   // Web copy of the certificate: tax ID blurred, faint watermark. Original PDFs are NOT published.
   certificate: '/certificate.webp',
 
-  // Optional: a Formspree / Getform endpoint so the contact form sends without an email app.
-  // While empty, the form opens the visitor's email app with the message ready to send.
-  formEndpoint: '',
+  // The contact form posts here (api/contact.js on Vercel, sent with Resend).
+  // Until Resend is set up (or if this is ''), the form opens the visitor's email app instead.
+  formEndpoint: '/api/contact',
 };
