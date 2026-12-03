@@ -204,6 +204,9 @@ export function initMail() {
   });
 
   $('[data-send]').addEventListener('click', async (e) => {
+    // Grab the button now: after the confirm dialog (an await) e.currentTarget is null,
+    // which used to throw silently so nothing was sent.
+    const btn = e.currentTarget;
     if (!checkReady()) return;
     const list = recipients();
     const ok = list.filter((r) => !r.error);
@@ -216,7 +219,7 @@ export function initMail() {
       ok.slice(0, 8).map((r) => `${r.name ? `${r.name} · ` : ''}${r.email}`).concat(ok.length > 8 ? [`and ${ok.length - 8} more`] : []),
     );
     if (!go) return;
-    const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Sending...';
+    btn.disabled = true; btn.textContent = 'Sending...';
     try {
       const messages = ok.map((r) => ({ ...compose(draft, r), template: draft.template }));
       const data = await send(messages);
