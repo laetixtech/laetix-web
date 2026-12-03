@@ -4,152 +4,356 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#082742" />
-  <title>Mail desk | LAETIX</title>
+  <meta name="theme-color" content="#051B2F" />
+  <title>Studio | LAETIX</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="module" src="/src/admin/admin.js"></script>
 </head>
 <body>
-  <!-- Sign in -->
+  <!-- ───────── Sign in ───────── -->
   <section class="login" data-login>
     <form class="login-card" data-login-form>
       <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M0 40V0h13v27h27v13z" /><rect x="24" y="0" width="16" height="16" /></svg>
-      <h1>Mail <em>desk.</em></h1>
-      <p class="muted">Write, preview and send LAETIX emails.</p>
+      <h1>LAETIX <em>studio.</em></h1>
+      <p class="muted">Email, posts, contacts and brand files in one place.</p>
       <label for="pw">Password</label>
       <input id="pw" name="pw" type="password" autocomplete="current-password" required />
-      <button class="btn btn-pear" type="submit">Open the desk <span aria-hidden="true">&rarr;</span></button>
+      <button class="btn btn-pear" type="submit">Open the studio <span aria-hidden="true">&rarr;</span></button>
       <p class="login-err" data-login-err role="alert"></p>
     </form>
   </section>
 
-  <!-- Desk -->
-  <div class="app" data-app hidden>
-    <header class="top">
-      <a class="brand" href="/" title="Open the website">
+  <!-- ───────── App ───────── -->
+  <div class="shell" data-app hidden>
+    <aside class="side">
+      <a class="brand" href="/" title="Open the website" target="_blank" rel="noopener">
         <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M0 40V0h13v27h27v13z" /><rect x="24" y="0" width="16" height="16" /></svg>
-        <span>Mail desk</span>
+        <span>LAETIX <em>studio</em></span>
       </a>
-      <nav class="tabs" role="tablist">
-        <button role="tab" class="tab is-on" data-tab="compose" aria-selected="true">Compose</button>
-        <button role="tab" class="tab" data-tab="sent" aria-selected="false">Sent <span class="count" data-sent-count>0</span></button>
+      <nav class="nav" aria-label="Sections">
+        <p class="nav-h">Workspace</p>
+        <button class="nav-i" data-go="overview"><i class="ph ph-squares-four"></i><span>Overview</span></button>
+        <p class="nav-h">Email</p>
+        <button class="nav-i" data-go="compose"><i class="ph ph-paper-plane-tilt"></i><span>Compose</span></button>
+        <button class="nav-i" data-go="sent"><i class="ph ph-tray"></i><span>Sent</span><b class="nav-n" data-sent-count>0</b></button>
+        <button class="nav-i" data-go="contacts"><i class="ph ph-address-book"></i><span>Contacts</span><b class="nav-n" data-contacts-count>0</b></button>
+        <p class="nav-h">Social</p>
+        <button class="nav-i" data-go="studio"><i class="ph ph-paint-brush-broad"></i><span>Post studio</span></button>
+        <p class="nav-h">Company</p>
+        <button class="nav-i" data-go="brand"><i class="ph ph-diamonds-four"></i><span>Brand kit</span></button>
+        <button class="nav-i" data-go="settings"><i class="ph ph-gear-six"></i><span>Settings</span></button>
       </nav>
-      <span class="status" data-status>Checking...</span>
-      <button class="icon-btn" data-open-settings title="Sender settings" aria-label="Sender settings"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Zm7.4-2.5.1-1-.1-1 2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1l-.4-2.5h-4l-.3 2.5a7.6 7.6 0 0 0-1.8 1l-2.3-1-2 3.4 2 1.6-.1 1 .1 1-2 1.6 2 3.4 2.3-1c.6.4 1.1.8 1.8 1l.3 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6Z"/></svg></button>
-      <button class="icon-btn" data-lock title="Lock" aria-label="Lock the desk"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg></button>
-    </header>
+      <div class="side-foot">
+        <span class="status" data-status>Checking...</span>
+        <button class="icon-btn" data-lock title="Lock" aria-label="Lock the studio"><i class="ph ph-lock-simple"></i></button>
+      </div>
+    </aside>
 
-    <main class="compose" data-panel="compose">
-      <section class="editor" aria-label="Write the email">
-        <div class="step">
-          <h2><span>01</span> Who is it for?</h2>
-          <textarea data-recipients rows="4" spellcheck="false" placeholder="ada@acme.com, Ada Obi, Acme Foods, Your menu is hard to read on a phone&#10;tunde@kora.ng, Tunde, Kora Logistics"></textarea>
-          <p class="help">One person per line: <code>email, name, company, note</code>. Only the email is required. The note fills <code>{note}</code>, your personal line for that person.</p>
-          <ul class="rcpts" data-rcpts></ul>
+    <div class="main">
+      <!-- ───── Overview ───── -->
+      <section class="page" data-page="overview">
+        <header class="page-h">
+          <p class="kicker" data-today></p>
+          <h1 data-hello>Welcome back.</h1>
+          <p class="muted">Everything LAETIX sends, posts and shares starts here.</p>
+        </header>
+        <div class="ov-grid">
+          <button class="ov-card ov-action" data-go="compose">
+            <i class="ph ph-paper-plane-tilt"></i><strong>Write an email</strong><span>Personal cold emails, proposals and follow-ups with your brand.</span>
+          </button>
+          <button class="ov-card ov-action is-pear" data-go="studio">
+            <i class="ph ph-paint-brush-broad"></i><strong>Design a post</strong><span>Pick a layout, type your words, download a PNG for LinkedIn.</span>
+          </button>
+          <button class="ov-card ov-action" data-go="brand">
+            <i class="ph ph-diamonds-four"></i><strong>Brand kit</strong><span>Logos, colours, fonts and the email signature.</span>
+          </button>
         </div>
-
-        <div class="step">
-          <h2><span>02</span> Start from</h2>
-          <div class="tpls" data-tpls role="radiogroup" aria-label="Template"></div>
+        <div class="ov-stats">
+          <div class="stat"><span class="stat-n" data-ov-sent>0</span><span class="stat-l">emails sent</span></div>
+          <div class="stat"><span class="stat-n" data-ov-designs>0</span><span class="stat-l">saved designs</span></div>
+          <div class="stat"><span class="stat-n" data-ov-contacts>0</span><span class="stat-l">contacts</span></div>
+          <div class="stat"><span class="stat-n stat-dot" data-ov-status>…</span><span class="stat-l">email service</span></div>
         </div>
-
-        <div class="step">
-          <h2><span>03</span> The message</h2>
-          <label>Subject<input data-f="subject" /></label>
-          <label>Preview text <small>the grey line inboxes show after the subject</small><input data-f="preheader" /></label>
-          <div class="row2">
-            <label>Label<input data-f="eyebrow" /></label>
-            <label>Greeting<input data-f="greeting" /></label>
+        <div class="ov-cols">
+          <div class="panel">
+            <h2 class="panel-h">Recent emails</h2>
+            <ul class="mini-list" data-ov-recent></ul>
+            <p class="muted empty-s" data-ov-recent-empty>Nothing sent yet. Your first email will show here.</p>
           </div>
-          <label>Headline <small>*word* for the pear accent; leave empty for a simple letter</small><input data-f="headline" /></label>
-          <label>Body <small>blank line between paragraphs, **bold**</small><textarea data-f="body" rows="11"></textarea></label>
-          <div class="tags" data-insert>
-            <span>Insert:</span>
-            <button type="button" data-tag="{first_name}">first name</button>
-            <button type="button" data-tag="{company|your business}">company</button>
-            <button type="button" data-tag="{note}">personal note</button>
-          </div>
-        </div>
-
-        <div class="step">
-          <h2><span>04</span> Extras</h2>
-          <label class="switch"><input type="checkbox" data-f="highlights" /><span></span>Three promises: fixed quote, progress you can open, all in your name</label>
-          <label>Details card <small>one per line: Label | Value. The last row is shown large.</small><textarea data-f="summary" rows="4" spellcheck="false"></textarea></label>
-          <label>Steps <small>one per line: Title | Text</small><textarea data-f="steps" rows="4" spellcheck="false"></textarea></label>
-          <div class="row2">
-            <label>Button text<input data-f="ctaLabel" /></label>
-            <label>Button link<input data-f="ctaUrl" spellcheck="false" /></label>
-          </div>
-          <div class="row2">
-            <label>Second link text<input data-f="secondaryLabel" /></label>
-            <label>Second link<input data-f="secondaryUrl" spellcheck="false" /></label>
-          </div>
-          <label>Sign-off<input data-f="signoff" /></label>
-          <label class="switch"><input type="checkbox" data-f="optOut" /><span></span>"Reply no thanks" line (use it on cold emails)</label>
-        </div>
-
-        <div class="actions">
-          <button class="btn btn-ghost" data-send-test>Send me a test</button>
-          <button class="btn btn-pear" data-send>Send</button>
-        </div>
-      </section>
-
-      <section class="preview" aria-label="Preview">
-        <div class="pv-bar">
-          <label class="pv-as">Preview for <select data-preview-as></select></label>
-          <div class="seg" role="group" aria-label="Screen">
-            <button class="is-on" data-device="desktop">Desktop</button><button data-device="phone">Phone</button>
-          </div>
-          <div class="seg" role="group" aria-label="Inbox theme">
-            <button class="is-on" data-theme="light">Light</button><button data-theme="dark">Dark</button>
-          </div>
-          <button class="link-btn" data-copy-html>Copy HTML</button>
-        </div>
-        <div class="inbox">
-          <div class="inbox-head">
-            <div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 40V0h13v27h27v13z" /><rect x="24" y="0" width="16" height="16" /></svg></div>
-            <div class="inbox-meta">
-              <p><strong data-pv-from></strong> <span class="muted" data-pv-from-addr></span></p>
-              <p class="muted">to <span data-pv-to></span></p>
+          <div class="panel">
+            <h2 class="panel-h">Quick links</h2>
+            <div class="links">
+              <a href="/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Website</a>
+              <a href="https://resend.com/emails" target="_blank" rel="noopener"><i class="ph ph-envelope-simple"></i>Resend log</a>
+              <a href="https://mail.zoho.com" target="_blank" rel="noopener"><i class="ph ph-envelope-open"></i>Zoho Mail</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo"></i>LinkedIn</a>
+              <a href="https://search.google.com/search-console" target="_blank" rel="noopener"><i class="ph ph-magnifying-glass"></i>Search Console</a>
+              <a href="https://business.google.com/" target="_blank" rel="noopener"><i class="ph ph-map-pin"></i>Business Profile</a>
+              <a href="https://vercel.com/dashboard" target="_blank" rel="noopener"><i class="ph ph-triangle"></i>Vercel</a>
+              <a href="/philip/" target="_blank" rel="noopener"><i class="ph ph-user-circle"></i>Philip's portfolio</a>
             </div>
           </div>
-          <p class="inbox-subject" data-pv-subject></p>
-          <p class="inbox-pre muted" data-pv-pre></p>
         </div>
-        <div class="frame-wrap" data-frame-wrap><iframe title="Email preview" data-frame></iframe></div>
       </section>
-    </main>
 
-    <main class="sent" data-panel="sent" hidden>
-      <div class="sent-head">
-        <h2>Sent from this browser</h2>
-        <p class="muted">Delivery, opens and bounces for every email are in your Resend dashboard under Emails.</p>
-      </div>
-      <table class="sent-table">
-        <thead><tr><th>When</th><th>To</th><th>Subject</th><th>Template</th></tr></thead>
-        <tbody data-sent-rows></tbody>
-      </table>
-      <p class="empty muted" data-sent-empty>Nothing sent yet.</p>
-    </main>
+      <!-- ───── Compose ───── -->
+      <section class="page compose" data-page="compose" hidden>
+        <section class="editor" aria-label="Write the email">
+          <div class="step">
+            <h2><span>01</span> Who is it for?</h2>
+            <textarea data-recipients rows="4" spellcheck="false" placeholder="ada@acme.com, Ada Obi, Acme Foods, Your menu is hard to read on a phone&#10;tunde@kora.ng, Tunde, Kora Logistics"></textarea>
+            <p class="help">One person per line: <code>email, name, company, note</code>. Only the email is required. <button type="button" class="link-btn" data-pick-list>Use a contact list</button></p>
+            <ul class="rcpts" data-rcpts></ul>
+          </div>
+
+          <div class="step">
+            <h2><span>02</span> Start from</h2>
+            <div class="tpls" data-tpls role="radiogroup" aria-label="Template"></div>
+          </div>
+
+          <div class="step">
+            <h2><span>03</span> The message</h2>
+            <label>Subject<input data-f="subject" /></label>
+            <label>Preview text <small>the grey line inboxes show after the subject</small><input data-f="preheader" /></label>
+            <div class="row2">
+              <label>Label<input data-f="eyebrow" /></label>
+              <label>Greeting<input data-f="greeting" /></label>
+            </div>
+            <label>Headline <small>*word* for the pear accent; leave empty for a simple letter</small><input data-f="headline" /></label>
+            <label>Body <small>blank line between paragraphs, **bold**</small><textarea data-f="body" rows="11"></textarea></label>
+            <div class="tags" data-insert>
+              <span>Insert:</span>
+              <button type="button" data-tag="{first_name}">first name</button>
+              <button type="button" data-tag="{company|your business}">company</button>
+              <button type="button" data-tag="{note}">personal note</button>
+            </div>
+          </div>
+
+          <div class="step">
+            <h2><span>04</span> Extras</h2>
+            <label class="switch"><input type="checkbox" data-f="highlights" /><span></span>Three promises: fixed quote, progress you can open, all in your name</label>
+            <label>Details card <small>one per line: Label | Value. The last row is shown large.</small><textarea data-f="summary" rows="4" spellcheck="false"></textarea></label>
+            <label>Steps <small>one per line: Title | Text</small><textarea data-f="steps" rows="4" spellcheck="false"></textarea></label>
+            <div class="row2">
+              <label>Button text<input data-f="ctaLabel" /></label>
+              <label>Button link<input data-f="ctaUrl" spellcheck="false" /></label>
+            </div>
+            <div class="row2">
+              <label>Second link text<input data-f="secondaryLabel" /></label>
+              <label>Second link<input data-f="secondaryUrl" spellcheck="false" /></label>
+            </div>
+            <label>Sign-off<input data-f="signoff" /></label>
+            <label class="switch"><input type="checkbox" data-f="optOut" /><span></span>"Reply no thanks" line (use it on cold emails)</label>
+          </div>
+
+          <div class="actions">
+            <div class="test-row">
+              <label for="test-to">Send a test to</label>
+              <div class="test-in">
+                <input id="test-to" type="email" data-test-to spellcheck="false" placeholder="you@gmail.com" />
+                <button class="btn btn-ghost btn-sm" data-send-test>Send test</button>
+              </div>
+            </div>
+            <button class="btn btn-pear" data-send>Send</button>
+          </div>
+        </section>
+
+        <section class="preview" aria-label="Preview">
+          <div class="pv-bar">
+            <label class="pv-as">Preview for <select data-preview-as></select></label>
+            <div class="seg" role="group" aria-label="Screen">
+              <button class="is-on" data-device="desktop">Desktop</button><button data-device="phone">Phone</button>
+            </div>
+            <div class="seg" role="group" aria-label="Inbox theme">
+              <button class="is-on" data-theme="light">Light</button><button data-theme="dark">Dark</button>
+            </div>
+            <button class="link-btn" data-copy-html>Copy HTML</button>
+          </div>
+          <div class="inbox">
+            <div class="inbox-head">
+              <div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 40V0h13v27h27v13z" /><rect x="24" y="0" width="16" height="16" /></svg></div>
+              <div class="inbox-meta">
+                <p><strong data-pv-from></strong> <span class="muted" data-pv-from-addr></span></p>
+                <p class="muted">to <span data-pv-to></span></p>
+              </div>
+            </div>
+            <p class="inbox-subject" data-pv-subject></p>
+            <p class="inbox-pre muted" data-pv-pre></p>
+          </div>
+          <div class="frame-wrap" data-frame-wrap><iframe title="Email preview" data-frame></iframe></div>
+        </section>
+      </section>
+
+      <!-- ───── Sent ───── -->
+      <section class="page pad" data-page="sent" hidden>
+        <header class="page-h row">
+          <div>
+            <h1>Sent</h1>
+            <p class="muted">Emails sent from this browser, with live delivery status from Resend.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-refresh-status><i class="ph ph-arrows-clockwise"></i> Check delivery</button>
+        </header>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>When</th><th>To</th><th>Subject</th><th>Template</th><th>Status</th></tr></thead>
+            <tbody data-sent-rows></tbody>
+          </table>
+        </div>
+        <p class="empty muted" data-sent-empty>Nothing sent yet.</p>
+      </section>
+
+      <!-- ───── Contacts ───── -->
+      <section class="page pad" data-page="contacts" hidden>
+        <header class="page-h row">
+          <div>
+            <h1>Contacts</h1>
+            <p class="muted">Save lists of people once, then load them into an email in one click.</p>
+          </div>
+          <button class="btn btn-pear btn-sm" data-new-list><i class="ph ph-plus"></i> New list</button>
+        </header>
+        <div class="ct-grid">
+          <ul class="ct-lists" data-lists></ul>
+          <div class="panel ct-edit" data-list-editor>
+            <label class="field">List name<input data-list-name placeholder="e.g. Abuja restaurants" /></label>
+            <label class="field">People <small>one per line: email, name, company, note</small>
+              <textarea data-list-body rows="14" spellcheck="false" placeholder="ada@acme.com, Ada Obi, Acme Foods, Saw your new menu"></textarea>
+            </label>
+            <p class="help" data-list-meta></p>
+            <div class="btn-row">
+              <button class="btn btn-pear btn-sm" data-list-use><i class="ph ph-paper-plane-tilt"></i> Use in an email</button>
+              <button class="btn btn-ghost btn-sm" data-list-export><i class="ph ph-download-simple"></i> Export CSV</button>
+              <label class="btn btn-ghost btn-sm file-btn"><i class="ph ph-upload-simple"></i> Import CSV<input type="file" accept=".csv,text/csv,text/plain" data-list-import hidden /></label>
+              <button class="btn btn-danger btn-sm" data-list-delete><i class="ph ph-trash"></i> Delete</button>
+            </div>
+          </div>
+          <div class="panel ct-empty" data-list-empty>
+            <i class="ph ph-address-book"></i>
+            <p>No lists yet. Create one for each group you reach out to.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───── Post studio ───── -->
+      <section class="page studio" data-page="studio" hidden>
+        <aside class="st-ctrl">
+          <div class="st-sec">
+            <h3>Layout</h3>
+            <div class="st-tpls" data-st-tpls></div>
+          </div>
+          <div class="st-sec">
+            <h3>Size</h3>
+            <div class="chips" data-st-sizes></div>
+          </div>
+          <div class="st-sec">
+            <h3>Colour</h3>
+            <div class="swatches" data-st-themes></div>
+          </div>
+          <div class="st-sec">
+            <h3>Words</h3>
+            <div class="st-fields" data-st-fields></div>
+            <p class="help">Wrap a word in <code>*stars*</code> for the accent. Press Enter for a new line.</p>
+          </div>
+          <div class="st-sec">
+            <h3>Details</h3>
+            <label class="field">Footer text<input data-st="handle" /></label>
+            <label class="field">Text size <input type="range" min="70" max="130" step="1" data-st="scale" /></label>
+            <label class="switch"><input type="checkbox" data-st="logo" /><span></span>Show the logo</label>
+            <label class="switch"><input type="checkbox" data-st="grid" /><span></span>Grid texture</label>
+          </div>
+        </aside>
+        <div class="st-stage">
+          <div class="st-bar">
+            <input class="st-name" data-st-name aria-label="Design name" />
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm" data-st-new><i class="ph ph-file-plus"></i> New</button>
+              <button class="btn btn-ghost btn-sm" data-st-dup><i class="ph ph-copy"></i> Duplicate</button>
+              <button class="btn btn-ghost btn-sm" data-st-save><i class="ph ph-floppy-disk"></i> Save</button>
+              <button class="btn btn-pear btn-sm" data-st-png><i class="ph ph-download-simple"></i> Download PNG</button>
+            </div>
+          </div>
+          <div class="st-canvas" data-st-canvas>
+            <div class="st-scale" data-st-scale><div data-st-post></div></div>
+          </div>
+          <p class="st-size muted" data-st-size></p>
+          <div class="st-saved">
+            <h3>Saved designs <span class="muted" data-st-count></span></h3>
+            <div class="st-thumbs" data-st-thumbs></div>
+            <p class="muted empty-s" data-st-empty>Saved designs appear here so you can reuse them for the next post.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───── Brand kit ───── -->
+      <section class="page pad" data-page="brand" hidden>
+        <header class="page-h">
+          <h1>Brand kit</h1>
+          <p class="muted">Everything you need to keep LAETIX looking like LAETIX. Click a colour to copy it.</p>
+        </header>
+        <h2 class="sec-h">Logos</h2>
+        <div class="bk-logos" data-bk-logos></div>
+        <h2 class="sec-h">Colours</h2>
+        <div class="bk-colors" data-bk-colors></div>
+        <h2 class="sec-h">Type</h2>
+        <div class="bk-type">
+          <div class="panel"><p class="kicker">Headlines</p><p class="bk-sample sans">Inter Tight</p><p class="muted">Bold, tight tracking. Every heading and button.</p></div>
+          <div class="panel"><p class="kicker">Accent</p><p class="bk-sample serif">Newsreader <em>italic</em></p><p class="muted">One or two words per headline, in pear.</p></div>
+          <div class="panel"><p class="kicker">Labels</p><p class="bk-sample mono">GEIST MONO</p><p class="muted">Small caps labels, numbers and step counts.</p></div>
+        </div>
+        <h2 class="sec-h">Email signature</h2>
+        <div class="panel bk-sig">
+          <iframe title="Email signature" src="/brand/email-signature.html" data-sig-frame></iframe>
+          <div class="btn-row">
+            <button class="btn btn-pear btn-sm" data-sig-copy><i class="ph ph-copy"></i> Copy signature</button>
+            <a class="btn btn-ghost btn-sm" href="/brand/email-signature.html" target="_blank" rel="noopener"><i class="ph ph-arrow-square-out"></i> Open</a>
+          </div>
+          <p class="help">In Zoho Mail: Settings, Signature, paste. Copy picks up the formatted version, not the code.</p>
+        </div>
+      </section>
+
+      <!-- ───── Settings ───── -->
+      <section class="page pad narrow" data-page="settings" hidden>
+        <header class="page-h">
+          <h1>Settings</h1>
+          <p class="muted">Saved in this browser only.</p>
+        </header>
+        <form class="panel form" data-settings-form>
+          <h2 class="panel-h">Sender</h2>
+          <label class="field">Your name as it shows in inboxes<input name="fromName" required /></label>
+          <label class="field">Send from<span class="addr"><input name="fromLocal" required pattern="[A-Za-z0-9._+\-]+" /><span>@laetixtechnologies.com</span></span></label>
+          <label class="field">Replies go to<input name="replyTo" type="email" required /></label>
+          <label class="field">Default test address<input name="testTo" type="email" required /></label>
+          <div class="btn-row"><button class="btn btn-pear btn-sm">Save sender</button></div>
+        </form>
+        <div class="panel form">
+          <h2 class="panel-h">Backup</h2>
+          <p class="muted">Drafts, contacts, sent history and saved designs live in this browser. Download a backup to move them to another computer.</p>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-sm" data-backup><i class="ph ph-download-simple"></i> Download backup</button>
+            <label class="btn btn-ghost btn-sm file-btn"><i class="ph ph-upload-simple"></i> Restore backup<input type="file" accept="application/json,.json" data-restore hidden /></label>
+          </div>
+        </div>
+        <div class="panel form">
+          <h2 class="panel-h">Email delivery</h2>
+          <p class="muted">Emails go out through Resend from <code>@laetixtechnologies.com</code>. If someone says they did not get one, open <a href="https://resend.com/emails" target="_blank" rel="noopener">the Resend log</a>: "Delivered" means it reached their server, so ask them to check spam.</p>
+        </div>
+      </section>
+    </div>
   </div>
-
-  <dialog class="dlg" data-settings>
-    <form method="dialog" class="dlg-card" data-settings-form>
-      <h3>Sender</h3>
-      <label>Your name as it shows in inboxes<input name="fromName" required /></label>
-      <label>Send from<span class="addr"><input name="fromLocal" required pattern="[A-Za-z0-9._+-]+" /><span>@laetixtechnologies.com</span></span></label>
-      <label>Replies go to<input name="replyTo" type="email" required /></label>
-      <label>Send test emails to<input name="testTo" type="email" required /></label>
-      <div class="dlg-actions"><button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button><button class="btn btn-pear" value="save">Save</button></div>
-    </form>
-  </dialog>
 
   <dialog class="dlg" data-confirm>
     <form method="dialog" class="dlg-card">
       <h3 data-confirm-title></h3>
       <p class="muted" data-confirm-body></p>
       <ul class="confirm-list" data-confirm-list></ul>
-      <div class="dlg-actions"><button class="btn btn-ghost" value="cancel">Cancel</button><button class="btn btn-pear" value="ok">Send now</button></div>
+      <div class="dlg-actions"><button class="btn btn-ghost" value="cancel">Cancel</button><button class="btn btn-pear" value="ok" data-confirm-ok>Send now</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dlg" data-pick>
+    <form method="dialog" class="dlg-card">
+      <h3>Load a contact list</h3>
+      <div class="pick-list" data-pick-items></div>
+      <div class="dlg-actions"><button class="btn btn-ghost" value="cancel">Close</button></div>
     </form>
   </dialog>
 

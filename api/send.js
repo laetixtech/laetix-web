@@ -19,6 +19,18 @@ export default async function handler(req, res) {
   if (body.action === 'ping') return res.json({ ok: true, resend: Boolean(RESEND_API_KEY) });
   if (!RESEND_API_KEY) return res.status(503).json({ error: 'RESEND_API_KEY is not set in Vercel yet.' });
 
+  // Delivery status for the Sent page: { statuses: { id: 'delivered' | 'bounced' | ... } }
+  if (body.action === 'status') {
+    const ids = (Array.isArray(body.ids) ? body.ids : []).filter((id) => /^[\w-]{8,64}$/.test(id)).slice(0, 25);
+    const statuses = {};
+    await Promise.all(ids.map(async (id) => {
+      const r = await fetch(`https://api.resend.com/emails/${id}`, { headers: { Authorization: `Bearer ${RESEND_API_KEY}` } }).catch(() => null);
+      const d = r && r.ok ? await r.json().catch(() => null) : null;
+      if (d?.last_event) statuses[id] = d.last_event;
+    }));
+    return res.json({ ok: true, statuses });
+  }
+
   const messages = Array.isArray(body.messages) ? body.messages : [];
   if (!messages.length) return res.status(400).json({ error: 'No messages to send.' });
   if (messages.length > MAX) return res.status(400).json({ error: `Send at most ${MAX} emails at a time.` });
