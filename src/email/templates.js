@@ -50,6 +50,37 @@ If it is useful, I will put together a short, free review of {company|your websi
     optOut: true,
   },
 
+  plumbing: {
+    label: 'Plumbing demo',
+    hint: 'Cold email to plumbing and heating companies, with the live FLOWSTATE demo.',
+    subject: 'A website idea for {company|your plumbing business}',
+    preheader: 'A live demo of a plumbing website that books jobs online. Two minutes on your phone.',
+    eyebrow: 'Website idea',
+    headline: 'A website that *books* the job for you.',
+    greeting: 'Hi {first_name},',
+    body: `I am Philip, founder of LAETIX Technologies, a small web studio based in Abuja, Nigeria, working with clients remotely. We recently built a demo website for plumbing companies and I thought of {company|your business}.
+
+{note}
+
+The demo shows what a plumbing site can do now: a customer picks the service, sees your call-out fee up front, chooses a live time slot and books in about two minutes from their phone. Emergency jobs skip the calendar and go straight to you.
+
+**It runs on sample data, so click around on your phone.** If you like it, we can build one with your name, colours, prices and service areas, usually in about three weeks for a fixed price agreed up front.
+
+Either way, I am happy to send you a short, free list of quick fixes for your current site.`,
+    highlights: false,
+    summary: '',
+    steps: `Online booking | Live time slots, so no more phone tag.
+Upfront prices | Call-out fees shown before anyone books.
+Emergency line | Burst pipes go straight to your phone.
+Built for phones | Where most of your customers search.`,
+    ctaLabel: 'Open the live demo',
+    ctaUrl: 'https://user-five-plum.vercel.app/',
+    secondaryLabel: 'Or reply to this email, or message me on WhatsApp',
+    secondaryUrl: WA,
+    signoff: 'Kind regards,',
+    optOut: true,
+  },
+
   followup: {
     label: 'Follow-up',
     hint: 'A short, polite nudge 4 to 6 days after the introduction.',
