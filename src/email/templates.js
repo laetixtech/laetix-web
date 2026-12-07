@@ -80,6 +80,36 @@ Built for phones | Where most of your customers search.`,
     signoff: 'Kind regards,',
     optOut: true,
   },
+  nigeria: {
+    label: 'Nigeria: websites & apps',
+    hint: 'Cold email to Nigerian businesses: websites, web apps, mobile apps and UI/UX builds, with the hospital concept.',
+    subject: 'A website or app idea for {company|your business}',
+    preheader: 'Websites, web apps and mobile apps, built in Abuja. A two-minute look on your phone.',
+    eyebrow: 'Websites · Web apps · Mobile apps',
+    headline: 'Software that *works* for your business.',
+    greeting: 'Hello {first_name},',
+    body: `I am Philip, founder of LAETIX Technologies, a registered software studio in Abuja (RC 10030692). We design and build websites, web apps and mobile apps for businesses across Nigeria and abroad.
+
+{note}
+
+Below is a hospital website we designed recently. **Open it on your phone and scroll from the top:** patients see the services, opening hours and directions, and book in under a minute, straight to WhatsApp.
+
+We can also build what comes next for {company|your business}: a booking or customer portal, a mobile app for your clients, or an internal dashboard for your team. If you already have a UI/UX design in Figma, we can turn it into a fast, working product.
+
+Would a free preview or a short call be useful? We agree a fixed price up front, so there are no surprises.`,
+    highlights: false,
+    summary: '',
+    steps: `Websites | Fast, mobile-first sites that turn visitors into customers.
+Web apps | Booking systems, customer portals and dashboards.
+Mobile apps | iOS and Android apps, built in React Native.
+Your design, built | Send us your Figma and we ship it.`,
+    ctaLabel: 'See a website we designed',
+    ctaUrl: 'https://www.laetixtechnologies.com/preview/jethrone/?demo',
+    secondaryLabel: 'Or reply to this email, or message me on WhatsApp',
+    secondaryUrl: WA,
+    signoff: 'Kind regards,',
+    optOut: true,
+  },
   optician: {
     label: 'Optician demo',
     hint: 'Cold email to independent opticians and eye clinics, with the eye clinic concept site.',
