@@ -423,6 +423,18 @@ footer{background:var(--navy);color:#fff;padding-block:clamp(80px,10vw,130px) 40
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ?demo: shown to other businesses as an example, so booking never reaches the real hospital */
+if(new URLSearchParams(location.search).has('demo')){
+  const t=document.createElement('div');
+  t.style.cssText='position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);z-index:80;max-width:min(440px,calc(100% - 32px));background:#0a1838;color:#fff;padding:16px 20px;border-radius:16px;font:500 15px/1.45 "Bricolage Grotesque",sans-serif;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s';
+  t.innerHTML='<b style="color:#ff6a48">This is a concept site.</b> On your own website, this button sends the booking straight to your WhatsApp.';
+  document.body.appendChild(t); let h;
+  const show=()=>{t.style.opacity=1;t.style.transform='translate(-50%,0)';clearTimeout(h);h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translate(-50%,20px)'},4200)};
+  document.addEventListener('click',e=>{if(e.target.closest('a[href*="wa.me"],a[href^="tel:"]')){e.preventDefault();e.stopImmediatePropagation();show()}},true);
+  document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();show()},true);
+  const pv=document.querySelector('.pv'); if(pv) pv.innerHTML='<i>L</i><b>Concept site by LAETIX</b><span>· example for hospitals</span>';
+}
+
 /* Abuja time: today's hours */
 const now=new Date(Date.now()+(new Date().getTimezoneOffset()+60)*60000), d=now.getDay(), m=now.getHours()*60+now.getMinutes();
 $('#hours tr[data-d="'+d+'"]')?.classList.add('today');
