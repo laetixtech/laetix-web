@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jethrone · Logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz@1,6..72&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1838;--blue:#1f45d6;--ice:#eef2ff;--warm:#f7f4ee;--coral:#ff6a48}
+*{box-sizing:border-box}body{margin:0;background:#e6e9f2;font-family:"Bricolage Grotesque",sans-serif;color:var(--navy)}
+.sheet{max-width:1200px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{border-radius:20px;display:grid;place-items:center;min-height:300px;position:relative;overflow:hidden}
+.tile small{position:absolute;left:20px;top:18px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.c6{grid-column:span 6}.c3{grid-column:span 3}.c2{grid-column:span 2}
+.warm{background:var(--warm)}.navy{background:var(--navy);color:#fff}.blue{background:var(--blue);color:#fff}
+h1{grid-column:span 6;margin:0 0 8px;font:800 44px/1 "Bricolage Grotesque";letter-spacing:-.03em}
+h1 em{font:400 italic 48px "Newsreader";color:var(--blue);letter-spacing:0}
+.sw{display:flex;grid-column:span 6;border-radius:20px;overflow:hidden}
+.sw div{flex:1;padding:70px 20px 18px;font:500 12px "IBM Plex Mono";letter-spacing:.08em}
+@media(max-width:800px){.c3,.c2{grid-column:span 6}}
+</style>
+</head>
+<body>
+<!-- The idea: a lowercase j whose dot is a medical cross. Care first, then the name. -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="jmark" viewBox="0 0 60 120">
+      <path d="M36 44 V92 Q36 112 13 112" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round"/>
+      <path d="M36 4 V30 M23 17 H49" fill="none" style="stroke:var(--cross,#ff6a48)" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="26" style="fill:var(--tile,#1f45d6)"/>
+      <use href="#jmark" x="25" y="12" width="44" height="88" style="color:#fff"/>
+    </symbol>
+    <symbol id="lockup" viewBox="0 0 470 150">
+      <use href="#jmark" x="0" y="8" width="54" height="108"/>
+      <text x="52" y="92" font-family="Bricolage Grotesque" font-weight="800" font-size="100" letter-spacing="-4" fill="currentColor">ethrone</text>
+      <text x="6" y="140" font-family="IBM Plex Mono" font-weight="500" font-size="15.5" letter-spacing="3.1" fill="currentColor" opacity=".72">HOSPITAL &amp; DIAGNOSTIC CENTRE · KUBWA</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sheet">
+  <h1>Jethrone, <em>care first.</em></h1>
+  <div class="tile warm c6" style="min-height:420px"><small>Primary logo</small>
+    <svg viewBox="0 0 470 150" style="width:min(600px,82%);color:var(--navy)"><use href="#lockup"/></svg></div>
+  <div class="tile navy c3"><small>On navy</small>
+    <svg viewBox="0 0 470 150" style="width:80%;color:#fff"><use href="#lockup"/></svg></div>
+  <div class="tile blue c3"><small>On royal blue</small>
+    <svg viewBox="0 0 470 150" style="width:80%;color:#fff"><use href="#lockup"/></svg></div>
+  <div class="tile warm c2"><small>The mark</small>
+    <svg viewBox="0 0 60 120" style="height:160px;color:var(--navy)"><use href="#jmark"/></svg></div>
+  <div class="tile warm c2"><small>App / WhatsApp icon</small>
+    <svg viewBox="0 0 100 100" style="width:150px"><use href="#icon"/></svg></div>
+  <div class="tile navy c2"><small>Small sizes</small>
+    <div style="display:flex;gap:18px;align-items:center">
+      <svg viewBox="0 0 100 100" style="width:64px"><use href="#icon"/></svg>
+      <svg viewBox="0 0 100 100" style="width:32px"><use href="#icon"/></svg>
+      <svg viewBox="0 0 100 100" style="width:16px"><use href="#icon"/></svg></div></div>
+  <div class="tile c6" style="background:#d9d2c3;min-height:260px"><small>Building sign</small>
+    <div style="background:#fff;padding:30px 56px;border-radius:6px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45);width:min(860px,90%)">
+      <svg viewBox="0 0 470 150" style="width:100%;color:var(--blue)"><use href="#lockup"/></svg></div></div>
+  <div class="sw">
+    <div style="background:#0a1838;color:#fff">NAVY<br>#0A1838</div>
+    <div style="background:#1f45d6;color:#fff">ROYAL BLUE<br>#1F45D6</div>
+    <div style="background:#ff6a48">CORAL<br>#FF6A48</div>
+    <div style="background:#eef2ff">ICE<br>#EEF2FF</div>
+    <div style="background:#f7f4ee">WARM WHITE<br>#F7F4EE</div>
+  </div>
+</div>
+</body>
+</html>
