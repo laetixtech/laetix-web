@@ -80,6 +80,36 @@ Built for phones | Where most of your customers search.`,
     signoff: 'Kind regards,',
     optOut: true,
   },
+  optician: {
+    label: 'Optician demo',
+    hint: 'Cold email to independent opticians and eye clinics, with the eye clinic concept site.',
+    subject: 'A website idea for {company|your practice}',
+    preheader: 'An eye clinic website that comes into focus as you scroll. Two minutes on your phone.',
+    eyebrow: 'Website idea',
+    headline: 'A website that comes into *focus.*',
+    greeting: 'Hi {first_name},',
+    body: `I am Philip, founder of LAETIX Technologies, a small web studio based in Abuja, Nigeria, working with clients remotely. We recently designed a concept website for an eye clinic and I thought of {company|your practice}.
+
+{note}
+
+The page opens slightly blurry and comes into sharp focus as you scroll, a small nod to what an eye test does. Patients can book an eye test in under a minute, and your reviews, opening hours and directions are front and centre.
+
+**Open it on your phone and scroll slowly from the top.** If you like it, we can design one for {company|your practice} with your own photos, services and booking system, for a fixed price agreed up front.
+
+Either way, I am happy to send you a short, free list of quick fixes for your current site.`,
+    highlights: false,
+    summary: '',
+    steps: `Focus-pull hero | A first screen patients remember.
+Book in a minute | Eye tests booked straight from a phone.
+Reviews up front | Your Google rating where it counts.
+Built for phones | Where most patients find you.`,
+    ctaLabel: 'See the eye clinic concept',
+    ctaUrl: 'https://www.laetixtechnologies.com/preview/vision24/?demo',
+    secondaryLabel: 'Or reply to this email, or message me on WhatsApp',
+    secondaryUrl: WA,
+    signoff: 'Kind regards,',
+    optOut: true,
+  },
 
   followup: {
     label: 'Follow-up',
