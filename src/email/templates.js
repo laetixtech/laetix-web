@@ -110,6 +110,31 @@ Your design, built | Send us your Figma and we ship it.`,
     signoff: 'Kind regards,',
     optOut: true,
   },
+  africa: {
+    label: 'Africa: permission first',
+    hint: 'Ghana, South Africa and other consent countries: a short first email that asks before sending anything more (POPIA-friendly).',
+    subject: 'A quick question for {company|your team}',
+    preheader: 'A short note from a software studio in Abuja. One question, no attachments.',
+    eyebrow: 'A quick question',
+    headline: 'May we show you an *idea*?',
+    greeting: 'Hello {first_name},',
+    body: `I am Philip, founder of LAETIX Technologies, a registered software studio in Abuja, Nigeria (RC 10030692). We design and build websites, web apps and mobile apps for businesses across Africa.
+
+{note}
+
+**Would it be all right if I send you a short example of what this could look like for {company|your business}?** It takes two minutes to look at on your phone, and there is no cost to see it.
+
+If you would rather not hear from us, just reply "no thanks" and I will not write again.`,
+    highlights: false,
+    summary: '',
+    steps: '',
+    ctaLabel: 'About LAETIX Technologies',
+    ctaUrl: 'https://www.laetixtechnologies.com',
+    secondaryLabel: 'Or reply to this email, or message me on WhatsApp',
+    secondaryUrl: WA,
+    signoff: 'Kind regards,',
+    optOut: false,
+  },
   optician: {
     label: 'Optician demo',
     hint: 'Cold email to independent opticians and eye clinics, with the eye clinic concept site.',
