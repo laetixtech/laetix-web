@@ -95,6 +95,19 @@ async function api(body) {
 
 const send = (messages) => api({ messages, from: `${desk.sender.fromName} <${desk.sender.fromLocal}@laetixtechnologies.com>`, replyTo: desk.sender.replyTo });
 
+/* ───────── Attachments (kept in memory only, never saved) ───────── */
+let attachments = []; // { filename, content (base64), size }
+const MAX_ATTACH = 3 * 1024 * 1024;
+const kb = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+function renderAttachments() {
+  const box = $('[data-attach-list]');
+  box.innerHTML = attachments.length
+    ? attachments.map((a, i) => `<span class="attach-chip">${esc(a.filename)} <small>${kb(a.size)}</small><button type="button" data-unattach="${i}" aria-label="Remove ${esc(a.filename)}">×</button></span>`).join('')
+    : '<span class="muted">No attachments. PDF, images, Word or Excel, up to 3 MB in total.</span>';
+}
+const readFile = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+const withFiles = (m) => (attachments.length ? { ...m, attachments: attachments.map(({ filename, content }) => ({ filename, content })) } : m);
+
 function checkReady() {
   if (!desk.canSend) { toast(desk.statusTitle || 'Sending is off here.', true); return false; }
   if (!String(draft.subject || '').trim()) { toast('Add a subject first.', true); $('[data-f="subject"]').focus(); return false; }
@@ -160,6 +173,19 @@ export function initMail() {
   $('[data-recipients]').addEventListener('input', (e) => { draft.recipients = e.target.value; save(); renderRecipients(); schedulePreview(); });
   $('[data-test-to]').addEventListener('change', (e) => store.set('test-to', e.target.value.trim()));
 
+  $('[data-attach]').addEventListener('change', async (e) => {
+    for (const f of [...e.target.files]) {
+      const total = attachments.reduce((s, a) => s + a.size, 0) + f.size;
+      if (total > MAX_ATTACH) { toast(`${f.name} is too big. Keep attachments under 3 MB in total.`, true); continue; }
+      try { attachments.push({ filename: f.name, size: f.size, content: await readFile(f) }); } catch { toast(`Could not read ${f.name}.`, true); }
+    }
+    e.target.value = ''; renderAttachments();
+  });
+  $('[data-attach-list]').addEventListener('click', (e) => {
+    const i = e.target.closest('[data-unattach]')?.dataset.unattach;
+    if (i !== undefined) { attachments.splice(+i, 1); renderAttachments(); }
+  });
+
   let lastText = $('[data-f="body"]');
   $$('input[data-f], textarea[data-f]').forEach((el) => el.addEventListener('focus', () => { if (el.type !== 'checkbox') lastText = el; }));
   $('[data-insert]').addEventListener('mousedown', (e) => e.preventDefault());
@@ -194,7 +220,7 @@ export function initMail() {
     const mail = compose(draft, r);
     const btn = e.currentTarget; btn.disabled = true; btn.textContent = 'Sending...';
     try {
-      const m = { ...mail, to, subject: `[Test] ${mail.subject}`, template: draft.template };
+      const m = withFiles({ ...mail, to, subject: `[Test] ${mail.subject}`, template: draft.template });
       const data = await send([m]);
       logSent([m], data.ids, 'test');
       toast(`Test sent to ${to}. Not in the inbox in a minute? Check spam or Promotions.`);
@@ -215,13 +241,13 @@ export function initMail() {
     const skipped = list.length - ok.length;
     const go = await ask(
       `Send to ${ok.length} ${ok.length === 1 ? 'person' : 'people'}?`,
-      `Subject: "${compose(draft, ok[0]).subject}". Each person gets their own copy with their name filled in.${skipped ? ` ${skipped} line${skipped > 1 ? 's' : ''} without an email address will be skipped.` : ''}`,
+      `Subject: "${compose(draft, ok[0]).subject}". Each person gets their own copy with their name filled in.${attachments.length ? ` Attached: ${attachments.map((a) => a.filename).join(', ')}.` : ''}${skipped ? ` ${skipped} line${skipped > 1 ? 's' : ''} without an email address will be skipped.` : ''}`,
       ok.slice(0, 8).map((r) => `${r.name ? `${r.name} · ` : ''}${r.email}`).concat(ok.length > 8 ? [`and ${ok.length - 8} more`] : []),
     );
     if (!go) return;
     btn.disabled = true; btn.textContent = 'Sending...';
     try {
-      const messages = ok.map((r) => ({ ...compose(draft, r), template: draft.template }));
+      const messages = ok.map((r) => withFiles({ ...compose(draft, r), template: draft.template }));
       const data = await send(messages);
       logSent(messages, data.ids, 'send');
       toast(`Sent to ${ok.length} ${ok.length === 1 ? 'person' : 'people'}. Delivery status updates in Sent.`);
@@ -234,5 +260,5 @@ export function initMail() {
   on('sender', () => { renderPreview(); if (!$('[data-test-to]').value) $('[data-test-to]').value = desk.sender.testTo || ''; });
 }
 
-export function renderMail() { fillFields(); renderTemplates(); renderRecipients(); renderHistory(); renderPreview(); }
+export function renderMail() { fillFields(); renderTemplates(); renderRecipients(); renderHistory(); renderPreview(); renderAttachments(); }
 export const sentCount = () => history.filter((h) => !/\(test\)$/.test(h.template)).length;

@@ -54,6 +54,28 @@ export default async function handler(req, res) {
     tags: [{ name: 'source', value: 'mail_desk' }, ...(m.template ? [{ name: 'template', value: String(m.template).replace(/[^\w-]/g, '') }] : [])],
   }));
 
+  // Attachments: Resend's batch endpoint can't carry files, so those emails go one by one.
+  const files = (m) => (Array.isArray(m.attachments) ? m.attachments : [])
+    .filter((a) => a && typeof a.content === 'string' && /^[\w .()+-]{1,120}\.(pdf|png|jpe?g|docx|xlsx)$/i.test(a.filename || ''))
+    .slice(0, 5).map((a) => ({ filename: a.filename, content: a.content }));
+  if (messages.some((m) => files(m).length)) {
+    const size = messages.reduce((s, m) => s + files(m).reduce((t, a) => t + a.content.length, 0), 0);
+    if (size > 4_000_000 * Math.max(1, messages.length)) return res.status(413).json({ error: 'Attachments are too big. Keep them under 3 MB.' });
+    const ids = [];
+    for (let i = 0; i < emails.length; i++) {
+      const one = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...emails[i], attachments: files(messages[i]) }),
+      });
+      const d = await one.json().catch(() => ({}));
+      if (!one.ok) return res.status(one.status || 502).json({ error: d.message || d.error || `Resend answered ${one.status}.`, ids });
+      ids.push(d.id);
+      if (i < emails.length - 1) await sleep(250); // stay under Resend's rate limit
+    }
+    return res.json({ ok: true, ids });
+  }
+
   const r = await resendBatch(emails);
   if (!r.ok) {
     const msg = r.data?.message || r.data?.error || `Resend answered ${r.status}.`;

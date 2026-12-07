@@ -312,3 +312,12 @@ textarea[data-recipients], textarea[data-f=summary], textarea[data-f=steps], tex
   .stat-n { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* attachments */
+.attach-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px; }
+.attach-btn { cursor: pointer; }
+.attach-list { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.attach-list .muted { color: var(--ghost-3); }
+.attach-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 10px; border-radius: 10px; background: var(--navy); border: 1px solid var(--line); }
+.attach-chip small { color: var(--ghost-3); }
+.attach-chip button { border: 0; background: transparent; color: var(--ghost-2, #cfd8e3); cursor: pointer; font-size: 16px; line-height: 1; padding: 0 4px; }
