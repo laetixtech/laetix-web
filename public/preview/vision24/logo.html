@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vision 24 · Logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101114;--cream:#f5f0e8;--orange:#f07c1e;--muted:#8a857c}
+*{box-sizing:border-box}body{margin:0;background:#e9e3d9;font-family:"Inter Tight",sans-serif;color:var(--ink)}
+.sheet{max-width:1200px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{border-radius:20px;display:grid;place-items:center;min-height:300px;position:relative;overflow:hidden}
+.tile small{position:absolute;left:20px;top:18px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
+.cream{background:var(--cream)}.ink{background:var(--ink);color:var(--cream)}.org{background:var(--orange);color:var(--ink)}
+h1{grid-column:span 6;margin:0 0 8px;font:800 44px/1 "Inter Tight";letter-spacing:-.03em}
+h1 em{font:400 italic 48px "Instrument Serif";color:var(--orange-d,#c45f0c);letter-spacing:0}
+.sw{display:flex;gap:0;grid-column:span 6;border-radius:20px;overflow:hidden}
+.sw div{flex:1;padding:70px 20px 18px;font:500 12px "JetBrains Mono";letter-spacing:.08em}
+@media(max-width:800px){.c4,.c3,.c2{grid-column:span 6}}
+</style>
+</head>
+<body>
+<!-- The mark: a lens that is also the O of VISION. Ring = the frame, orange iris, ink pupil, a glint of light. -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="41.5" fill="none" stroke="currentColor" stroke-width="9"/>
+      <circle cx="50" cy="50" r="24" style="fill:var(--iris,#f07c1e)"/>
+      <circle cx="50" cy="50" r="10.5" fill="#101114"/>
+      <circle cx="57.5" cy="42.5" r="4.2" fill="#fff"/>
+    </symbol>
+    <symbol id="lockup" viewBox="0 0 440 150">
+      <text x="0" y="96" font-family="Inter Tight" font-weight="800" font-size="104" letter-spacing="-2" fill="currentColor">VISI</text>
+      <use href="#mark" x="190" y="18" width="82" height="82"/>
+      <text x="271" y="96" font-family="Inter Tight" font-weight="800" font-size="104" letter-spacing="-2" fill="currentColor">N</text>
+      <text x="347" y="60" font-family="Inter Tight" font-weight="800" font-size="62" letter-spacing="-1" style="fill:var(--num,#f07c1e)">24</text>
+      <text x="3" y="138" font-family="JetBrains Mono" font-weight="500" font-size="19" letter-spacing="8.6" fill="currentColor" opacity=".72">EYE CLINIC · ABUJA</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sheet">
+  <h1>Vision 24, <em>in focus.</em></h1>
+
+  <div class="tile cream c6" style="min-height:420px" id="primary"><small>Primary logo</small>
+    <svg viewBox="0 0 440 150" style="width:min(560px,80%);color:var(--ink)"><use href="#lockup"/></svg></div>
+
+  <div class="tile ink c3" id="reverse"><small>On dark</small>
+    <svg viewBox="0 0 440 150" style="width:78%;color:var(--cream)"><use href="#lockup"/></svg></div>
+
+  <div class="tile org c3"><small>On brand orange</small>
+    <svg viewBox="0 0 440 150" style="width:78%;color:var(--ink);--iris:#f5f0e8;--num:#101114"><use href="#lockup"/></svg></div>
+
+  <div class="tile cream c2" id="markTile"><small>The mark</small>
+    <svg viewBox="0 0 100 100" style="width:140px;color:var(--ink)"><use href="#mark"/></svg></div>
+
+  <div class="tile cream c2"><small>App / WhatsApp icon</small>
+    <svg viewBox="0 0 100 100" style="width:150px" id="icon"><rect width="100" height="100" rx="24" fill="#101114"/><use href="#mark" x="16" y="16" width="68" height="68" style="color:#f5f0e8"/></svg></div>
+
+  <div class="tile ink c2"><small>Favicon size</small>
+    <div style="display:flex;gap:18px;align-items:center">
+      <svg viewBox="0 0 100 100" style="width:64px;color:var(--cream)"><use href="#mark"/></svg>
+      <svg viewBox="0 0 100 100" style="width:32px;color:var(--cream)"><use href="#mark"/></svg>
+      <svg viewBox="0 0 100 100" style="width:16px;color:var(--cream)"><use href="#mark"/></svg>
+    </div></div>
+
+  <div class="tile c6" style="background:#2a2622;min-height:260px"><small style="color:#fff">Shop sign</small>
+    <div style="background:var(--ink);padding:34px 60px;border-radius:6px;box-shadow:0 30px 60px -20px #000;width:min(820px,90%);display:grid;place-items:center">
+      <svg viewBox="0 0 440 150" style="width:100%;color:var(--cream)"><use href="#lockup"/></svg></div></div>
+
+  <div class="sw">
+    <div style="background:#101114;color:#f5f0e8">INK<br>#101114</div>
+    <div style="background:#f07c1e">ORANGE<br>#F07C1E</div>
+    <div style="background:#f5f0e8">CREAM<br>#F5F0E8</div>
+    <div style="background:#c45f0c;color:#fff">DEEP ORANGE<br>#C45F0C</div>
+  </div>
+</div>
+</body>
+</html>
