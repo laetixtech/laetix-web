@@ -402,6 +402,8 @@ footer{background:var(--ink);color:var(--on-green);padding-block:clamp(70px,9vw,
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* always open at the top, so every visitor sees the path being drawn */
+if('scrollRestoration' in history)history.scrollRestoration='manual'; if(!location.hash)scrollTo(0,0);
 const WA='2347038611692';
 
 /* ?demo: shown to other businesses as an example, so bookings never reach the real hospital */
