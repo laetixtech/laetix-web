@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Springs Clinic, Aba. Open 24 hours.</title>
+<meta name="description" content="Springs Clinic, 18 Scotland Crescent, Aba. Doctors, nurses, a laboratory and our own ambulance, open every hour of every day. Book on WhatsApp.">
+<meta name="theme-color" content="#1b3fae">
+<meta property="og:title" content="Springs Clinic, Aba">
+<meta property="og:description" content="Open all 24 hours, right here in Aba. Book a visit on WhatsApp or call any time.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1783408355447-b01a88767e6a?auto=format&fit=crop&w=1200&h=630&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b3fae'/%3E%3Cpath d='M32 9C32 9 18 25 18 34a14 14 0 0 0 28 0C46 25 32 9 32 9Z' fill='%23fff'/%3E%3Cpath d='M32 27v14M25 34h14' stroke='%231b3fae' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='54' rx='17' ry='3.2' fill='none' stroke='%23ff6a45' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=general-sans@400,500,600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1783408355447-b01a88767e6a?auto=format&fit=crop&w=900&h=900&q=80">
+<style>
+:root{
+  --blue:#1b3fae; --blue-2:#2650cc; --blue-3:#0f2a7c; --navy:#0b1638; --sky:#e6edf9; --paper:#f6f8fc; --white:#fdfdff;
+  --coral:#ff6a45; --coral-d:#f0532c;
+  --text:#0b1638; --muted:#4a5675; --line:rgba(11,22,56,.12); --line-2:rgba(11,22,56,.22);
+  --bg:var(--paper); --surface:var(--white);
+  --display:"Cabinet Grotesk",ui-sans-serif,system-ui,sans-serif; --sans:"General Sans",ui-sans-serif,system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,64px); --maxw:1320px; --r:22px; --r-s:14px;
+  --sbg:#eef3fb; --sfg:#0b1638; --smuted:#4a5675; --sline:rgba(11,22,56,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#081029; --surface:#0e1a3d; --text:#e8edf9; --muted:#a3afcb; --line:rgba(232,237,249,.12); --line-2:rgba(232,237,249,.24); --sky:#101e47; --paper:#081029; --white:#0e1a3d;
+    --sbg:#0c1633; --sfg:#e8edf9; --smuted:#a3afcb; --sline:rgba(232,237,249,.16)}
+}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+/* buttons: blue = booking, coral = calling (urgent). One label per intent. */
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .2s}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn i{font-size:20px}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px -12px rgba(27,63,174,.7)}
+.btn-blue:hover{background:var(--blue-2)}
+.btn-coral{background:var(--coral);color:var(--navy);box-shadow:0 10px 24px -12px rgba(240,83,44,.7)}
+.btn-coral:hover{background:#ff7d5b}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .35s,box-shadow .35s,color .35s;color:var(--sfg)}
+.hd .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hd.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:var(--text)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:-.02em}
+.logo svg{width:34px;height:34px;flex:none}
+.nav{display:flex;gap:30px;font:500 15px var(--sans)}
+.nav a{text-decoration:none;opacity:.82;transition:opacity .2s}
+.nav a:hover{opacity:1}
+.hd .btn{height:44px;padding:0 18px;font-size:15px}
+@media(max-width:900px){.nav{display:none}}
+
+/* the day: hero + a scroll through 24 hours at the clinic */
+.day{position:relative;height:100vh;height:100dvh;min-height:620px;background:var(--sbg);color:var(--sfg);overflow:hidden}
+.day .wrap{position:relative;height:100%;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:clamp(24px,4vw,72px);padding-top:72px}
+.copyArea{position:relative;min-height:440px;display:grid;align-items:center}
+.copyArea>*{grid-area:1/1}
+.hero h1{font-size:clamp(44px,5.4vw,82px);line-height:1}
+.hero h1 b{font-weight:800;color:var(--blue)}
+@media (prefers-color-scheme:dark){.hero h1 b{color:#7f9cff}}
+.hero .lede{margin-top:24px;font-size:clamp(17px,1.4vw,19px);color:var(--smuted);max-width:42ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.live{margin-top:26px;font:500 15px var(--sans);color:var(--smuted);display:flex;align-items:center;gap:10px}
+.live .dot{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.5);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+.live b{color:var(--sfg);font-weight:600;font-variant-numeric:tabular-nums}
+
+.panel{opacity:0;visibility:hidden}
+.panel .t{font:800 clamp(64px,9vw,148px)/.9 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.12em}
+.panel .t small{font-size:.3em;letter-spacing:0;font-weight:700;opacity:.6}
+.panel h3{margin-top:18px;font-size:clamp(28px,3vw,42px);line-height:1.05}
+.panel p{margin-top:14px;font-size:clamp(17px,1.35vw,19px);color:var(--smuted);max-width:38ch}
+.panel .btn{margin-top:26px}
+
+.dialWrap{position:relative;justify-self:center;width:min(76vh,44vw);aspect-ratio:1}
+.dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial .track{fill:none;stroke:var(--sline);stroke-width:2}
+.dial .open{fill:none;stroke:var(--blue);stroke-width:7;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.dial .open{stroke:#5b7dff}}
+.dial .tk{stroke:var(--sfg);stroke-opacity:.35;stroke-width:2;stroke-linecap:round}
+.dial .tk.mj{stroke-opacity:.8;stroke-width:3}
+.dial text{fill:var(--sfg);font:600 17px var(--sans);text-anchor:middle;dominant-baseline:middle;opacity:.7;font-variant-numeric:tabular-nums}
+.dial .sun,.dial .moon{font-size:24px}
+.marker circle{fill:var(--coral);stroke:var(--sbg);stroke-width:5}
+.photo{position:absolute;inset:19%;border-radius:50%;overflow:hidden;background:var(--sky);box-shadow:0 30px 60px -30px rgba(11,22,56,.55)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.photo img:first-child{opacity:1}
+
+@media(max-width:880px){
+  .day .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:8px;padding-top:84px}
+  .dialWrap{width:min(68vw,36vh);order:-1}
+  .dial text{font-size:26px}.dial .tk{stroke-width:3}
+  .copyArea{min-height:0;align-items:start}
+  .hero h1{font-size:clamp(38px,10.5vw,54px)}.hero h1 .br{display:none}
+  .hero .lede{margin-top:14px;font-size:16px}
+  .ctas{margin-top:20px}.ctas .btn{height:50px;padding:0 20px;font-size:15px}
+  .live{margin-top:16px;font-size:14px}
+  .panel .t{font-size:clamp(58px,17vw,84px)}
+  .panel h3{margin-top:10px;font-size:28px}
+  .panel p{font-size:16px}
+}
+@media(max-width:880px) and (max-height:700px){.dialWrap{width:min(60vw,30vh)}.hero .lede{display:none}}
+/* without motion: no pinning, the day is told by the care list below */
+.static .panel{display:none}
+
+/* care list */
+.care{padding:clamp(96px,12vw,170px) 0 clamp(80px,10vw,140px)}
+.care h2{font-size:clamp(40px,5.4vw,80px);line-height:1;max-width:14ch}
+.care .intro{margin-top:20px;color:var(--muted);max-width:50ch;font-size:18px}
+.list{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line-2)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 250px minmax(0,32ch) 56px;align-items:center;gap:28px;padding:26px 0;border-bottom:1px solid var(--line-2);text-decoration:none;cursor:pointer}
+.row .n{font:700 clamp(28px,3.4vw,48px)/1.02 var(--display);letter-spacing:-.03em;transition:transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.row .d{grid-column:3;color:var(--muted);font-size:16.5px}
+.row .go{grid-column:4}
+.row .go{width:56px;height:56px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:22px;transition:background-color .3s,color .3s,border-color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.row .th{display:none}
+@media(hover:hover){
+  .row:hover .n{transform:translateX(14px);color:var(--blue)}
+  .row:hover .go{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(-45deg)}
+}
+@media (prefers-color-scheme:dark){.row:hover .n{color:#8ea8ff}}
+.peek{position:fixed;left:0;top:0;z-index:30;width:230px;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);box-shadow:0 30px 60px -24px rgba(11,22,56,.5)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.peek img.on{opacity:1}
+@media(max-width:1020px) and (min-width:761px){.row{grid-template-columns:minmax(0,1fr) minmax(0,30ch) 56px}.row .d{grid-column:2}.row .go{grid-column:3}}
+@media(max-width:1020px){.peek{display:none}}
+@media(max-width:760px){
+  .row{grid-template-columns:76px 1fr;gap:6px 16px;padding:20px 0}
+  .row .th{display:block;grid-row:1/3;width:76px;height:76px;border-radius:16px;object-fit:cover}
+  .row .d{grid-column:2}
+  .row .n{font-size:24px}
+  .row .d{font-size:15px;line-height:1.45}
+  .row .go{display:none}
+}
+@media(hover:none){.peek{display:none}}
+
+/* ambulance */
+.amb{position:relative;overflow:hidden;background:var(--navy);color:#eef2fb;padding:clamp(110px,15vw,200px) 0}
+.amb .bgimg{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;opacity:.55}
+.amb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,38,.94) 0%,rgba(8,14,38,.72) 52%,rgba(8,14,38,.25) 100%)}
+.amb .wrap{position:relative;z-index:1}
+.amb h2{font-size:clamp(40px,5.6vw,84px);line-height:1;max-width:13ch}
+.amb p{margin-top:22px;font-size:19px;color:rgba(238,242,251,.78);max-width:40ch}
+.tel{display:inline-flex;align-items:center;gap:18px;margin-top:40px;font:800 clamp(40px,6.4vw,96px)/1 var(--display);letter-spacing:-.035em;color:var(--coral);text-decoration:none;font-variant-numeric:tabular-nums}
+.tel i{font-size:.55em;width:1.6em;height:1.6em;border-radius:50%;background:var(--coral);color:var(--navy);display:grid;place-items:center;flex:none}
+.tel:hover{color:#ff8a6b}
+.amb .alt{margin-top:18px;font-size:16px;color:rgba(238,242,251,.7)}
+.amb .alt a{color:#fff;font-weight:600}
+
+/* booking */
+.book{padding:clamp(96px,12vw,160px) 0}
+.book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,100px);align-items:start}
+.book h2{font-size:clamp(40px,5vw,72px);line-height:1}
+.book .intro{margin-top:20px;color:var(--muted);font-size:18px;max-width:40ch}
+.facts{margin-top:40px;display:grid;gap:22px}
+.fact{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.fact i{width:48px;height:48px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-size:22px}
+@media (prefers-color-scheme:dark){.fact i{color:#8ea8ff}}
+.fact b{display:block;font:700 19px/1.3 var(--display)}
+.fact span{color:var(--muted);font-size:15.5px}
+.fact a{color:inherit}
+form{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,44px);box-shadow:0 40px 80px -50px rgba(11,22,56,.45)}
+.fld{display:grid;gap:8px;margin-bottom:20px}
+.fld label,.fld .lb{font:600 15px var(--sans)}
+.fld input,.fld select,.fld textarea{width:100%;font:400 17px var(--sans);color:var(--text);background:var(--bg);border:1.5px solid var(--line-2);border-radius:var(--r-s);padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:92px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(27,63,174,.14)}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted);opacity:.85}
+.fld [aria-invalid="true"]{border-color:#c4321a}
+.err{color:#c4321a;font-size:14px}.err:empty{display:none}
+@media (prefers-color-scheme:dark){.err{color:#ff8f74}.fld [aria-invalid="true"]{border-color:#ff8f74}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{height:48px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--bg);color:var(--text);font:500 15px var(--sans);cursor:pointer;transition:all .2s}
+.seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.small{margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
+@media(max-width:900px){.book .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}.seg{grid-template-columns:repeat(2,1fr)}}
+
+/* map */
+.map{position:relative;height:clamp(460px,64vh,640px)}
+.map iframe{width:100%;height:100%;border:0;filter:saturate(.75) contrast(1.02)}
+@media (prefers-color-scheme:dark){.map iframe{filter:invert(.9) hue-rotate(180deg) saturate(.6)}}
+.addr{position:absolute;left:var(--pad);bottom:clamp(20px,4vw,48px);width:min(420px,calc(100% - 40px));background:var(--surface);color:var(--text);border-radius:24px;padding:28px;box-shadow:0 30px 60px -30px rgba(11,22,56,.55)}
+.addr h3{font-size:30px;line-height:1.05}
+.addr p{margin-top:10px;color:var(--muted);font-size:16px}
+.addr .ctas{margin-top:20px}
+.addr .btn{height:48px;font-size:15px;padding:0 18px}
+.btn-line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--text)}
+
+/* faq */
+.faq{padding:clamp(96px,12vw,160px) 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,100px)}
+.faq h2{font-size:clamp(40px,5vw,72px);line-height:1}
+details{border-bottom:1px solid var(--line-2)}
+details:first-child{border-top:1px solid var(--line-2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:700 clamp(20px,1.8vw,24px)/1.25 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary i{font-size:22px;transition:transform .3s;flex:none}
+details[open] summary i{transform:rotate(45deg)}
+details p{padding:0 0 26px;color:var(--muted);max-width:56ch}
+@media(max-width:900px){.faq .wrap{grid-template-columns:1fr}}
+
+/* footer */
+.ft{background:var(--blue-3);color:#e9eefc;padding:clamp(72px,9vw,120px) 0 120px;overflow:hidden}
+@media (prefers-color-scheme:dark){.ft{background:#060d24}}
+.ft .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;font-size:16px}
+.ft .cols b{display:block;font:700 14px var(--sans);opacity:.6;margin-bottom:8px}
+.ft .cols a{text-decoration:none}
+.ft .cols a:hover{text-decoration:underline}
+.ft .word{margin-top:clamp(56px,8vw,100px);font:800 clamp(52px,16.3vw,216px)/.84 var(--display);letter-spacing:-.055em;white-space:nowrap}
+.ft .credit{margin-top:36px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;opacity:.7}
+@media(max-width:760px){.ft .cols{grid-template-columns:1fr}}
+
+/* floating whatsapp + preview badge */
+.wa{position:fixed;right:18px;bottom:18px;z-index:45;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);text-decoration:none;transition:transform .2s}
+.wa:hover{transform:scale(1.06)}
+.pv{position:fixed;left:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(11,22,56,.9);backdrop-filter:blur(12px);color:#f1f4fd;font-size:13px;text-decoration:none}
+.pv i{width:26px;height:26px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:var(--navy);font:800 12px var(--display);font-style:normal}
+.pv span{opacity:.7}
+@media(max-width:600px){.pv span{display:none}}
+
+.js .rise{opacity:0;transform:translateY(40px)}
+@media (prefers-reduced-motion:reduce){.live .dot{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Springs Clinic, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#1b3fae"/><path d="M32 9C32 9 18 25 18 34a14 14 0 0 0 28 0C46 25 32 9 32 9Z" fill="#fff"/><path d="M32 27v14M25 34h14" stroke="#1b3fae" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="54" rx="17" ry="3.2" fill="none" stroke="#ff6a45" stroke-width="3"/></svg>
+      Springs Clinic
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#care">Care</a><a href="#ambulance">Ambulance</a><a href="#book">Book</a><a href="#find">Find us</a>
+    </nav>
+    <a class="btn btn-coral" href="tel:+2348034954556"><i class="ph ph-phone"></i>Call now</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="day" id="day" aria-label="Springs Clinic, open 24 hours">
+  <div class="wrap">
+    <div class="copyArea">
+      <div class="hero" id="hCopy">
+        <h1>Open <b>24&nbsp;hours</b>, <br class="br">right here in&nbsp;Aba.</h1>
+        <p class="lede">Doctors, nurses, a laboratory and our own ambulance on Scotland Crescent. Walk in, call, or book on WhatsApp.</p>
+        <div class="ctas">
+          <a class="btn btn-blue" href="#book"><i class="ph ph-calendar-check"></i>Book a visit</a>
+          <a class="btn btn-coral" href="tel:+2348034954556"><i class="ph ph-phone"></i>Call now</a>
+        </div>
+        <p class="live" aria-live="polite"><span class="dot" aria-hidden="true"></span><span>It's <b id="abaTime">--:--</b> in Aba, and we're open.</span></p>
+      </div>
+
+      <div class="panel" data-h="7" data-bg="#eaf1fc" data-fg="#0b1638" data-muted="#4a5675">
+        <div class="t">7:00<small>am</small></div>
+        <h3>Morning clinic</h3>
+        <p>Doctors see walk-ins and booked visits from early morning. Check-ups, fevers, blood pressure and follow-ups.</p>
+      </div>
+      <div class="panel" data-h="10" data-bg="#f4f7fd" data-fg="#0b1638" data-muted="#4a5675">
+        <div class="t">10:00<small>am</small></div>
+        <h3>Children's care</h3>
+        <p>Coughs, fevers and malaria tests, with nurses who know how to calm a worried child.</p>
+      </div>
+      <div class="panel" data-h="13" data-bg="#fbfcff" data-fg="#0b1638" data-muted="#4a5675">
+        <div class="t">1:00<small>pm</small></div>
+        <h3>Laboratory</h3>
+        <p>Blood tests, malaria, typhoid and more, done here so your doctor can treat you the same day.</p>
+      </div>
+      <div class="panel" data-h="17" data-bg="#e5ecf8" data-fg="#0b1638" data-muted="#4a5675">
+        <div class="t">5:00<small>pm</small></div>
+        <h3>After work and school</h3>
+        <p>Come in when your day allows. Consultations and prescriptions without taking time off.</p>
+      </div>
+      <div class="panel" data-h="21" data-bg="#15275e" data-fg="#eef2fb" data-muted="#b8c4e4">
+        <div class="t">9:00<small>pm</small></div>
+        <h3>Night ward</h3>
+        <p>Nurses on duty all night for admitted patients, and a doctor on call for anyone who walks in.</p>
+      </div>
+      <div class="panel" data-h="2" data-bg="#0a1230" data-fg="#eef2fb" data-muted="#b8c4e4">
+        <div class="t">2:00<small>am</small></div>
+        <h3>Our ambulance</h3>
+        <p>Emergencies don't wait for morning. Call, and our ambulance comes to you anywhere in Aba.</p>
+        <a class="btn btn-coral" href="tel:+2348034954556"><i class="ph ph-phone"></i>Call now</a>
+      </div>
+    </div>
+
+    <div class="dialWrap" aria-hidden="true">
+      <svg class="dial" viewBox="0 0 600 600" id="dial">
+        <circle class="track" cx="300" cy="300" r="282"/>
+        <circle class="open" id="openArc" cx="300" cy="300" r="282" transform="rotate(-90 300 300)"/>
+        <g id="ticks"></g>
+        <g class="marker" id="marker"><line x1="300" y1="18" x2="300" y2="52" stroke="#ff6a45" stroke-width="4" stroke-linecap="round"/><circle cx="300" cy="18" r="13"/></g>
+      </svg>
+      <div class="photo" id="photo">
+        <img src="https://images.unsplash.com/photo-1783408355447-b01a88767e6a?auto=format&fit=crop&w=900&h=900&q=80" alt="Two health workers in green scrubs walking along a busy street">
+        <img src="https://images.unsplash.com/photo-1666887360680-9dc27a1d2753?auto=format&fit=crop&w=900&h=900&q=80" alt="A nurse checking an older man's blood pressure" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1761234852163-23f2ededd04e?auto=format&fit=crop&w=900&h=900&q=80" alt="A nurse comforting a young girl" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1631816289147-8030d6ca1f74?auto=format&fit=crop&w=900&h=900&q=80" alt="A laboratory scientist at a microscope" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1536064479547-7ee40b74b807?auto=format&fit=crop&w=900&h=900&q=80" alt="A doctor writing notes at her desk" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1749087869560-1f00fe44b58e?auto=format&fit=crop&w=900&h=900&q=80" alt="A quiet hospital ward at night" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1642438114426-bad6b9ce05da?auto=format&fit=crop&w=900&h=900&q=80" alt="An ambulance with its lights on at night" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="care" id="care">
+  <div class="wrap">
+    <h2 class="rise">Care for the whole family, under one roof.</h2>
+    <p class="intro rise">Tell us what you need when you book, and the right person will be ready when you arrive.</p>
+    <div class="list" id="list">
+      <a class="row rise" href="#book" data-svc="General consultation" data-img="0"><img class="th" src="https://images.unsplash.com/photo-1631558554184-319c88f4f8a4?auto=format&fit=crop&w=200&h=200&q=70" alt="" loading="lazy"><span class="n">General consultations</span><span class="d">See a doctor for fevers, pain, blood pressure, diabetes and check-ups.</span><span class="go"><i class="ph ph-arrow-right"></i></span></a>
+      <a class="row rise" href="#book" data-svc="Antenatal visit" data-img="1"><img class="th" src="https://images.unsplash.com/photo-1620674586269-d4e4be2e655a?auto=format&fit=crop&w=200&h=200&q=70" alt="" loading="lazy"><span class="n">Maternity and antenatal</span><span class="d">Pregnancy check-ups, advice and care through to delivery.</span><span class="go"><i class="ph ph-arrow-right"></i></span></a>
+      <a class="row rise" href="#book" data-svc="Child's visit" data-img="2"><img class="th" src="https://images.unsplash.com/photo-1761234852163-23f2ededd04e?auto=format&fit=crop&w=200&h=200&q=70" alt="" loading="lazy"><span class="n">Children's care</span><span class="d">Gentle care for babies and children, from coughs to malaria.</span><span class="go"><i class="ph ph-arrow-right"></i></span></a>
+      <a class="row rise" href="#book" data-svc="Lab test" data-img="3"><img class="th" src="https://images.unsplash.com/photo-1576089275954-40cd98bfcfdb?auto=format&fit=crop&w=200&h=200&q=70" alt="" loading="lazy"><span class="n">Laboratory tests</span><span class="d">Results in-house, so treatment can start sooner.</span><span class="go"><i class="ph ph-arrow-right"></i></span></a>
+      <a class="row rise" href="#book" data-svc="Admission" data-img="4"><img class="th" src="https://images.unsplash.com/photo-1749087869560-1f00fe44b58e?auto=format&fit=crop&w=200&h=200&q=70" alt="" loading="lazy"><span class="n">Admission and night care</span><span class="d">Clean, quiet rooms and nurses on duty through the night.</span><span class="go"><i class="ph ph-arrow-right"></i></span></a>
+      <a class="row rise" href="#ambulance" data-img="5"><img class="th" src="https://images.unsplash.com/photo-1642438114426-bad6b9ce05da?auto=format&fit=crop&w=200&h=200&q=70" alt="" loading="lazy"><span class="n">Ambulance service</span><span class="d">Our own ambulance, ready day and night across Aba.</span><span class="go"><i class="ph ph-arrow-right"></i></span></a>
+    </div>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1631558554184-319c88f4f8a4?auto=format&fit=crop&w=600&h=750&q=75" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1620674586269-d4e4be2e655a?auto=format&fit=crop&w=600&h=750&q=75" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1761234852163-23f2ededd04e?auto=format&fit=crop&w=600&h=750&q=75" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1576089275954-40cd98bfcfdb?auto=format&fit=crop&w=600&h=750&q=75" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1749087869560-1f00fe44b58e?auto=format&fit=crop&w=600&h=750&q=75" alt="" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1642438114426-bad6b9ce05da?auto=format&fit=crop&w=600&h=750&q=75" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="amb" id="ambulance">
+  <img class="bgimg" id="ambImg" src="https://images.unsplash.com/photo-1663965756675-75ae1cd1394a?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="rise">Emergency? Our ambulance comes to you.</h2>
+    <p class="rise">Day or night, anywhere in Aba. Call and tell us where you are. Our team will guide you until help arrives.</p>
+    <a class="tel rise" href="tel:+2348034954556"><i class="ph ph-phone-call"></i>0803 495 4556</a>
+    <p class="alt rise">Or call <a href="tel:+2348150625300">0815 062 5300</a></p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div>
+      <h2 class="rise">Book a visit in a minute.</h2>
+      <p class="intro rise">Send your details and we'll confirm on WhatsApp. Walk-ins are welcome too, at any hour.</p>
+      <div class="facts rise">
+        <div class="fact"><i class="ph ph-clock"></i><div><b>Open 24 hours, every day</b><span>Including Sundays and public holidays.</span></div></div>
+        <div class="fact"><i class="ph ph-map-pin"></i><div><b>18 Scotland Crescent, Aba</b><span>Off St. Georges Street, Abia State.</span></div></div>
+        <div class="fact"><i class="ph ph-phone"></i><div><b><a href="tel:+2348034954556">0803 495 4556</a></b><span>Or <a href="tel:+2348150625300">0815 062 5300</a></span></div></div>
+      </div>
+    </div>
+    <form id="bookForm" class="rise" novalidate>
+      <div class="two">
+        <div class="fld"><label for="name">Your name</label><input id="name" autocomplete="name" placeholder="e.g. Chiamaka Okafor" aria-describedby="nameErr"><span class="err" id="nameErr" role="alert"></span></div>
+        <div class="fld"><label for="phone">Phone number</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000" aria-describedby="phoneErr"><span class="err" id="phoneErr" role="alert"></span></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="svc">What is it for?</label>
+          <select id="svc"><option>General consultation</option><option>Antenatal visit</option><option>Child's visit</option><option>Lab test</option><option>Admission</option><option>Something else</option></select></div>
+        <div class="fld"><label for="date">Which day?</label><input id="date" type="date"></div>
+      </div>
+      <div class="fld"><span class="lb" id="timeLb">What time suits you?</span>
+        <div class="seg" id="time" role="group" aria-labelledby="timeLb"><button type="button" aria-pressed="true">Morning</button><button type="button" aria-pressed="false">Afternoon</button><button type="button" aria-pressed="false">Evening</button><button type="button" aria-pressed="false">Night</button></div></div>
+      <div class="fld"><label for="note">Anything we should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="note" placeholder="Symptoms, your HMO, or questions for the doctor"></textarea></div>
+      <button class="btn btn-blue" type="submit"><i class="ph ph-whatsapp-logo"></i>Send on WhatsApp</button>
+      <p class="small">For emergencies, please call <a href="tel:+2348034954556">0803 495 4556</a> instead.</p>
+    </form>
+  </div>
+</section>
+
+<section class="map" id="find" aria-label="Map to Springs Clinic">
+  <iframe title="Springs Clinic on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=5.1122657,7.3761015&z=16&output=embed"></iframe>
+  <div class="addr">
+    <h3>18 Scotland Crescent, Aba</h3>
+    <p>Off St. Georges Street, a short walk from the GIGM terminal. Parking at the gate.</p>
+    <div class="ctas">
+      <a class="btn btn-blue" href="https://www.google.com/maps/dir/?api=1&destination=5.1122657,7.3761015" target="_blank" rel="noopener"><i class="ph ph-navigation-arrow"></i>Get directions</a>
+      <a class="btn btn-line" href="tel:+2348034954556"><i class="ph ph-phone"></i>Call now</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="rise">Questions people ask us.</h2>
+    <div class="rise">
+      <details><summary>Do I need an appointment?<i class="ph ph-plus"></i></summary><p>No. Walk in at any hour and a doctor will see you. Booking on WhatsApp just means we're ready for you and your wait is shorter.</p></details>
+      <details><summary>Can I really come in at night?<i class="ph ph-plus"></i></summary><p>Yes. We're open 24 hours, every day of the year, with nurses on duty and a doctor on call through the night.</p></details>
+      <details><summary>Do you accept HMO?<i class="ph ph-plus"></i></summary><p>Tell us the name of your HMO when you book, and we'll confirm before your visit so there are no surprises.</p></details>
+      <details><summary>How do I get the ambulance?<i class="ph ph-plus"></i></summary><p>Call 0803 495 4556 and tell us where you are. Stay on the line and we'll guide you until the ambulance arrives.</p></details>
+      <details><summary>How soon are lab results ready?<i class="ph ph-plus"></i></summary><p>Most common tests, like malaria and blood counts, are ready the same day, so your doctor can start treatment straight away.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Visit</b>18 Scotland Crescent<br>Aba 450101, Abia State</div>
+      <div><b>Call</b><a href="tel:+2348034954556">0803 495 4556</a><br><a href="tel:+2348150625300">0815 062 5300</a></div>
+      <div><b>Hours</b>Open 24 hours<br>Every day of the year</div>
+    </div>
+    <div class="word" id="word">Springs Clinic</div>
+    <div class="credit"><span>&copy; <span id="yr">2026</span> Springs Clinic, Aba</span><span>Website concept by LAETIX Technologies</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/2348034954556" target="_blank" rel="noopener" aria-label="Chat with Springs Clinic on WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+<a class="pv" href="https://www.laetixtechnologies.com" target="_blank" rel="noopener"><i>L</i><b>Preview by LAETIX</b><span>Photos and wording to confirm with you</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('scrollRestoration' in history)history.scrollRestoration='manual'; if(!location.hash)scrollTo(0,0);
+const WA='2348034954556';
+
+/* ?demo: shown to other businesses as an example, so bookings never reach the real clinic */
+if(new URLSearchParams(location.search).has('demo')){
+  const t=document.createElement('div');
+  t.style.cssText='position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);z-index:80;max-width:min(440px,calc(100% - 32px));background:#0b1638;color:#f1f4fd;padding:16px 20px;border-radius:18px;font:500 15px/1.45 "General Sans",sans-serif;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s';
+  t.innerHTML='<b style="color:#ff6a45">This is a concept site.</b> On your own website, this sends the booking straight to your WhatsApp.';
+  document.body.appendChild(t); let h;
+  const show=()=>{t.style.opacity=1;t.style.transform='translate(-50%,0)';clearTimeout(h);h=setTimeout(()=>{t.style.opacity=0;t.style.transform='translate(-50%,20px)'},4200)};
+  document.addEventListener('click',e=>{if(e.target.closest('a[href*="wa.me"],a[href^="tel:"]')){e.preventDefault();e.stopImmediatePropagation();show()}},true);
+  document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();show()},true);
+  const pv=$('.pv'); if(pv) pv.innerHTML='<i>L</i><b>Concept site by LAETIX</b><span>An example for clinics</span>';
+}
+
+/* the dial: 24 hours, midnight at the top */
+const NS='http://www.w3.org/2000/svg', g=$('#ticks');
+const pt=(deg,r)=>{const a=deg*Math.PI/180;return [300+r*Math.sin(a),300-r*Math.cos(a)]};
+for(let h=0;h<24;h++){const mj=h%6===0,[x1,y1]=pt(h*15,mj?246:256),[x2,y2]=pt(h*15,266);
+  const l=document.createElementNS(NS,'line');l.setAttribute('class','tk'+(mj?' mj':''));
+  [['x1',x1],['y1',y1],['x2',x2],['y2',y2]].forEach(([k,v])=>l.setAttribute(k,v.toFixed(1)));g.appendChild(l)}
+[[0,'12am'],[6,'6am'],[12,'12pm'],[18,'6pm']].forEach(([h,s])=>{const [x,y]=pt(h*15,214);const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=s;g.appendChild(t)});
+
+/* live Aba time: the clinic never closes, so the clock is the message */
+const parts=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  const v=k=>+p.find(x=>x.type===k).value;return [v('hour')%24,v('minute')]};
+const nowAngle=()=>{const [h,m]=parts();return (h+m/60)*15};
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'numeric',minute:'2-digit',hour12:true});
+const tick=()=>{$('#abaTime').textContent=fmt.format(new Date()).replace(' ',' ').toLowerCase()};
+tick(); setInterval(tick,20000);
+$('#yr').textContent=new Date().getFullYear();
+$('#date').min=new Date().toISOString().slice(0,10);
+
+/* booking -> WhatsApp */
+let time='Morning';
+$('#time').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#time button').forEach(x=>x.setAttribute('aria-pressed',x===b));time=b.textContent.trim()});
+$$('[data-svc]').forEach(a=>a.addEventListener('click',()=>{$('#svc').value=a.dataset.svc}));
+const need=(id,msg,test)=>{const el=$('#'+id),v=el.value.trim(),ok=test?test(v):!!v;el.setAttribute('aria-invalid',!ok);$('#'+id+'Err').textContent=ok?'':msg;return ok};
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();
+  const okN=need('name','Please tell us your name.'), okP=need('phone','Please add a phone number so we can confirm.',v=>v.replace(/\D/g,'').length>=10);
+  if(!okN){$('#name').focus();return} if(!okP){$('#phone').focus();return}
+  const v=id=>$('#'+id).value.trim();
+  const day=v('date')?new Date(v('date')+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Any day';
+  const msg=`Hello Springs Clinic, I'd like to book a visit.\n\nName: ${v('name')}\nPhone: ${v('phone')}\nFor: ${v('svc')}\nWhen: ${day}, ${time}`+(v('note')?`\nNote: ${v('note')}`:'');
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank')});
+['name','phone'].forEach(id=>$('#'+id).addEventListener('input',()=>{$('#'+id).removeAttribute('aria-invalid');$('#'+id+'Err').textContent=''}));
+
+const marker=$('#marker');
+if(typeof gsap==='undefined'||reduce){document.documentElement.classList.add('static');$('#hd').classList.add('solid');
+  marker.setAttribute('transform',`rotate(${nowAngle()} 300 300)`);return}
+
+document.documentElement.classList.add('js');
+gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ignoreMobileResize:true});
+const lenis=new Lenis({lerp:0.1}); lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){e.preventDefault();lenis.scrollTo(id==='#top'?0:id,{duration:1.4})}}));
+
+
+/* intro: the ring closes (open all day), then the marker finds the time it is now */
+const arc=$('#openArc'), C=2*Math.PI*282, live=nowAngle();
+gsap.set(arc,{strokeDasharray:C,strokeDashoffset:C});
+const mk={a:0}, setMk=()=>marker.setAttribute('transform',`rotate(${mk.a.toFixed(2)} 300 300)`); setMk();
+const intro=gsap.timeline({defaults:{ease:'power3.out'}});
+intro.to(arc,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut'},0.15)
+  .from('#ticks line',{opacity:0,duration:.4,stagger:.03},0.2)
+  .from('#ticks text',{opacity:0,y:8,duration:.6,stagger:.08},0.9)
+  .from('#photo',{scale:.6,opacity:0,duration:1.3,ease:'expo.out'},0.35)
+  .from(marker,{opacity:0,duration:.3},1.2)
+  .to(mk,{a:live,duration:1.4,ease:'power3.inOut',onUpdate:setMk},1.2)
+  .from('.hero h1',{y:60,opacity:0,duration:1.1,ease:'power4.out'},0.2)
+  .from(['.hero .lede','.hero .ctas','.hero .live'],{y:24,opacity:0,duration:.8,stagger:.1},0.5);
+
+/* scrolling moves the clock through a day at Springs: the marker always turns forward, the light changes with the hour */
+const panels=$$('.panel'), imgs=$$('#photo img'), day=$('#day');
+/* in dark mode the daytime hours stay dark too, only a little lighter than the night */
+if(matchMedia('(prefers-color-scheme: dark)').matches)panels.forEach(p=>{if(p.dataset.fg!=='#eef2fb'){p.dataset.bg=p.dataset.h<12?'#12204c':'#152656';p.dataset.fg='#e8edf9';p.dataset.muted='#a3afcb'}});
+let a=live; const angles=panels.map(p=>{let x=(+p.dataset.h)*15;while(x<=a)x+=360;a=x;return x});
+const story=gsap.timeline({scrollTrigger:{trigger:day,start:'top top',end:()=>'+='+(innerHeight*panels.length*0.9),pin:true,scrub:0.8,anticipatePin:1,invalidateOnRefresh:true}});
+story.to('#hCopy',{autoAlpha:0,y:-40,duration:.5,ease:'power1.in'},0);
+panels.forEach((p,i)=>{
+  const at=i===0?0.25:i*1.2+0.25;
+  if(i>0) story.to(panels[i-1],{autoAlpha:0,y:-40,duration:.4,ease:'power1.in'},at-.15);
+  story.fromTo(p,{autoAlpha:0,y:50},{autoAlpha:1,y:0,duration:.55,ease:'power2.out'},at+(i?.42:.25))
+    .to(mk,{a:angles[i],duration:1,ease:'power2.inOut',onUpdate:setMk},at-.1)
+    .to(imgs[i+1],{opacity:1,duration:.6,ease:'none'},at)
+    .to(imgs[i],{opacity:0,duration:.6,ease:'none'},at+.2)
+    .to(day,{'--sbg':p.dataset.bg,'--sfg':p.dataset.fg,'--smuted':p.dataset.muted,'--sline':p.dataset.fg.startsWith('#e')?'rgba(238,242,251,.18)':'rgba(11,22,56,.14)',duration:.9,ease:'none'},at-.1);
+});
+story.to({},{duration:.6});
+/* header turns solid after the day section (state change, so it stays readable on any background) */
+ScrollTrigger.create({trigger:'#care',start:'top 72px',end:'max',onEnter:()=>$('#hd').classList.add('solid'),onLeaveBack:()=>$('#hd').classList.remove('solid')});
+/* follow the day colours in the header while the section is on screen */
+const hd=$('#hd'); gsap.ticker.add(()=>{if(!hd.classList.contains('solid'))hd.style.color=getComputedStyle(day).getPropertyValue('--sfg')});
+
+/* care list: a photo follows the pointer on desktop */
+if(matchMedia('(hover:hover)').matches){
+  const peek=$('#peek'), pimgs=$$('#peek img'), xTo=gsap.quickTo(peek,'x',{duration:.5,ease:'power3'}), yTo=gsap.quickTo(peek,'y',{duration:.5,ease:'power3'});
+  const list=$('#list');
+  const slotX=()=>{const r=$('.row'),n=r.querySelector('.d').getBoundingClientRect();return n.left-28-125};
+  list.addEventListener('pointermove',e=>{xTo(slotX()+(e.clientX-innerWidth/2)*.04);yTo(e.clientY)});
+  $$('.row').forEach(r=>r.addEventListener('pointerenter',()=>{pimgs.forEach((im,i)=>im.classList.toggle('on',i===+r.dataset.img))}));
+  list.addEventListener('pointerenter',e=>{gsap.set(peek,{x:slotX(),y:e.clientY});gsap.to(peek,{opacity:1,scale:1,duration:.35,ease:'power3.out'})});
+  list.addEventListener('pointerleave',()=>gsap.to(peek,{opacity:0,scale:.85,duration:.3}));
+}
+
+/* ambulance photo drifts slower than the page */
+gsap.fromTo('#ambImg',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'#ambulance',start:'top bottom',end:'bottom top',scrub:true}});
+
+$$('.rise').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+gsap.from('#word',{yPercent:40,opacity:0,duration:1.3,ease:'power3.out',scrollTrigger:{trigger:'#word',start:'top 98%',once:true}});
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
